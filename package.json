@@ -1,0 +1,70 @@
+{
+  "name": "dsh-sculta",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (dsh) plugin for Sculta: auto-deploys the Sculta 3D modeling engine on install and exposes every Sculta interface (CLI, MCP, HTTP, JS/WASM, Python) as DSH tools plus quick-start skills.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin",
+    "sculta",
+    "3d",
+    "cad",
+    "mcp"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Sq7th"
+  },
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./deploy": "./lib/deploy.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-sculta-deploy": "scripts/deploy.mjs"
+  },
+  "files": [
+    "lib/",
+    "scripts/",
+    "skills/",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": ">=0.4.0-rc.2 <0.5.0"
+  },
+  "scripts": {
+    "deploy": "node scripts/deploy.mjs deploy",
+    "status": "node scripts/deploy.mjs status",
+    "verify": "node scripts/deploy.mjs verify",
+    "test": "node --test test/*.test.mjs",
+    "postinstall": "node scripts/postinstall.mjs",
+    "prepare": "node scripts/prepare.mjs"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.2 <0.5.0",
+    "@deepseek-ai/schemastery": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.21.0"
+  }
+}

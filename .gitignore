@@ -1,0 +1,11 @@
+# Local reference material / tools used while building this plugin.
+/.refs/
+/.tools/
+/sculta/
+/.test-results/
+/e2e-out/
+/.dsh-sculta-test/
+/.sculta/
+node_modules/
+*.tgz
+.DS_Store

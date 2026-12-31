@@ -1,0 +1,18 @@
+# dsh-sculta bundle layer: inserts the Sculta plugin row into the profile.
+# Users can override any field from their profile's cordis.patch.yml by id `sculta`
+# (a patch replaces the row's whole config, so restate the fields you keep).
+- insert:
+    - id: sculta
+      name: dsh-sculta
+      config:
+        autoDeploy: true
+        scultaHome: !!js "process.env.SCULTA_HOME || ((process.env.DSH_HOME || (process.env.HOME || '/root') + '/.dsh') + '/sculta')"
+        sourceDir: !!js "process.env.SCULTA_SOURCE_DIR || ''"
+        repoUrl: https://github.com/wrong-nebula/sculta.git
+        ref: main
+        workDir: !!js "(process.env.SCULTA_WORKSPACE || process.cwd())"
+        pythonBin: python3
+        serverBind: 127.0.0.1
+        serverPort: 18790
+        commandTimeoutMs: 120000
+        mcpRoots: []
