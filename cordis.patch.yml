@@ -6,12 +6,12 @@
       name: dsh-sculta
       config:
         autoDeploy: true
-        scultaHome: !!js "process.env.SCULTA_HOME || ((process.env.DSH_HOME || (process.env.HOME || '/root') + '/.dsh') + '/sculta')"
+        scultaHome: !!js "process.env.SCULTA_HOME || ((process.env.DSH_HOME || (process.env.USERPROFILE || process.env.HOME || '.') + '/.dsh') + '/sculta')"
         sourceDir: !!js "process.env.SCULTA_SOURCE_DIR || ''"
         repoUrl: https://github.com/wrong-nebula/sculta.git
         ref: main
         workDir: !!js "(process.env.SCULTA_WORKSPACE || process.cwd())"
-        pythonBin: python3
+        pythonBin: !!js "process.platform === 'win32' ? 'python' : 'python3'"
         serverBind: 127.0.0.1
         serverPort: 18790
         commandTimeoutMs: 120000
